@@ -73,7 +73,7 @@
     <div v-if="showCreate" class="modal-backdrop" data-testid="create-modal">
       <form class="modal" @submit.prevent="submitCreate">
         <h3>登记{{ meta.entity }}</h3>
-        <label v-for="field in meta.fields" :key="field" class="create-field">
+        <label v-for="field in editableFields" :key="field" class="create-field">
           <span>{{ field }}</span>
           <input v-model="createValues[field]" :data-testid="`create-${field}`" required />
         </label>
@@ -129,6 +129,10 @@ const statusSummary = computed(() =>
     count: rows.value.filter((row) => String(row.status) === status).length,
   })),
 )
+// 只读列（如占用回执、候补排队）由后端动作维护，不进登记表单
+const editableFields = computed(() =>
+  meta.fields.filter((field) => !meta.readonlyFields?.includes(field)),
+)
 
 function resetFilters() {
   filters.value = {}
@@ -145,7 +149,7 @@ async function exportRows() {
 }
 
 function openCreate() {
-  createValues.value = Object.fromEntries(meta.fields.map((field) => [field, '']))
+  createValues.value = Object.fromEntries(editableFields.value.map((field) => [field, '']))
   errorMessage.value = ''
   showCreate.value = true
 }

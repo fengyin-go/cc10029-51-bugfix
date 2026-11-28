@@ -14,6 +14,8 @@ export type ModuleMeta = {
   entity: string
   desc: string
   fields: string[]
+  // 由后端动作维护、登记时不允许手工填写的只读列
+  readonlyFields?: string[]
   statuses: string[]
   actions: string[]
   actionTargets: Record<string, string>
